@@ -1,4 +1,4 @@
-# 百万顾问 智能技能包
+# 百万顾问 技能包
 
 > 覆盖猎头顾问全工作流的 AI Skill 集合
 
@@ -88,7 +88,7 @@ ln -s ../skills .claude/skills
 | 快速转介与多岗位匹配官 | `@match` | 转介匹配 |
 | 简历优化 | `@resume` / `@cv` | 简历优化 |
 | 数据处理 | `@data` / `@report` | 数据处理 |
-| 话外音分析 | `@undertone` / `@subtext` | 沟通分析 |
+| 沟通分析 | `@undertone` / `@subtext` | 沟通分析 |
 
 ## 全流程协作
 
