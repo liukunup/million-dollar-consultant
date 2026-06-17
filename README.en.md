@@ -81,21 +81,25 @@ Pi auto-loads `AGENTS.md`; invoke skills via `/skill:name`.
 │   ├── offer-negotiation-guide.md     # Offer negotiation guide
 │   └── candidate-stewardship-plan.md  # Stewardship plan
 └── skills/                            # Core skills
-    ├── 01-intake-analyzer
-    ├── 02-market-mapper
-    ├── 03-sourcing-scripter
-    ├── 04-interview-coach
-    ├── 05-offer-negotiatior
-    ├── 06-onboarding-pal
-    ├── 07-candidate-steward
-    ├── 08-multi-match
-    └── 00-jd-generator
+    ├── jd-generator
+    ├── intake-analyzer
+    ├── market-mapper
+    ├── sourcing-scripter
+    ├── interview-coach
+    ├── offer-negotiatior
+    ├── onboarding-pal
+    ├── candidate-steward
+    ├── multi-match
+    ├── resume-optimizer
+    ├── data-processor
+    └── subtext-analysis
 ```
 
 ## Skills Overview
 
 | Skill | Trigger | Phase |
 | :--- | :--- | :--- |
+| JD Generator | `@jd` | JD writing |
 | Intake Analyzer | `@analyze` | Requirement analysis |
 | Market Mapper | `@map` | Sourcing strategy |
 | Sourcing Scripter | `@source` | Sourcing execution |
@@ -104,26 +108,32 @@ Pi auto-loads `AGENTS.md`; invoke skills via `/skill:name`.
 | Onboarding Pal | `@onboard` | Onboarding & retention |
 | Candidate Steward | `@steward` | Long-term stewardship |
 | Multi-Match | `@match` | Referral & matching |
-| JD Generator | `@jd` | JD writing |
+| Resume Optimizer | `@resume` / `@cv` | Resume optimization |
+| Data Processor | `@data` / `@report` | Data processing |
+| Subtext Analysis | `@subtext` | Communication analysis |
 
 ## Workflow
 
 ```
-No JD → 00 JD Generation
+No JD → JD Generator
     ↓
 JD input
     ↓
-01 Intake Analysis
+Intake Analysis
     ↓
-02 Market Mapping / 03 Sourcing Scripts (with channel outreach)
+Market Mapping / Sourcing Scripts (with channel outreach)
     ↓
-Interview Process → 04 Interview Coach
+Interview Process → Interview Coach → Resume Optimizer
     ↓
-┌── Pass → 05 Offer Negotiation
+┌── Pass → Offer Negotiation
 │           ↓
-│    ┌── Accept → 06 Onboarding → Resign/Pass → 07 Stewardship
-│    └── Decline → 07 Stewardship
-└── Mismatch → 08 Multi-Match → Same/Cross client → 07 / Re-interview
+│    ┌── Accept → Onboarding → Resign/Pass → Stewardship
+│    └── Decline → Stewardship
+└── Mismatch → Multi-Match → Same/Cross client → Stewardship / Re-interview
+
+Cross-phase utilities:
+  Subtext Analysis ← conversation/JD/feedback
+  Data Processor ← data aggregation/reporting/formatting
 ```
 
 ## Design Principles

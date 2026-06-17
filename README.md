@@ -59,21 +59,25 @@ ln -s ../skills .claude/skills
 │   ├── offer-negotiation-guide.md     # Offer 谈判策略
 │   └── candidate-stewardship-plan.md  # 关系维护计划
 └── skills/                            # 核心技能
-    ├── 01-intake-analyzer             # 需求解码专家
-    ├── 02-market-mapper               # 市场地图绘制者
-    ├── 03-sourcing-scripter           # 寻才脚本生成器
-    ├── 04-interview-coach             # 面试教练与评估师
-    ├── 05-offer-negotiatior           # Offer谈判与风险控制官
-    ├── 06-onboarding-pal              # 入职与保温伙伴
-    ├── 07-candidate-steward           # 人才关系维护与再激活专家
-    ├── 08-multi-match                 # 快速转介与多岗位匹配官
-    └── 00-jd-generator                # JD 生成器
+    ├── jd-generator                   # JD 生成器
+    ├── intake-analyzer                # 需求解码专家
+    ├── market-mapper                  # 市场地图绘制者
+    ├── sourcing-scripter              # 寻才脚本生成器
+    ├── interview-coach                # 面试教练与评估师
+    ├── offer-negotiatior              # Offer谈判与风险控制官
+    ├── onboarding-pal                 # 入职与保温伙伴
+    ├── candidate-steward              # 人才关系维护与再激活专家
+    ├── multi-match                    # 快速转介与多岗位匹配官
+    ├── resume-optimizer               # 简历优化
+    ├── data-processor                 # 数据处理
+    └── subtext-analysis               # 话外音分析
 ```
 
 ## 技能一览
 
 | 技能 | 触发 | 阶段 |
 | :--- | :--- | :--- |
+| JD 生成器 | `@jd` | JD 撰写 |
 | 需求解码专家 | `@analyze` | 需求分析 |
 | 市场地图绘制者 | `@map` | 寻访策略 |
 | 寻才脚本生成器 | `@source` | 寻访执行 |
@@ -82,26 +86,32 @@ ln -s ../skills .claude/skills
 | 入职与保温伙伴 | `@onboard` | 入职跟进 |
 | 人才关系维护与再激活专家 | `@steward` | 长期维护 |
 | 快速转介与多岗位匹配官 | `@match` | 转介匹配 |
-| JD 生成器 | `@jd` | JD 撰写 |
+| 简历优化 | `@resume` / `@cv` | 简历优化 |
+| 数据处理 | `@data` / `@report` | 数据处理 |
+| 话外音分析 | `@undertone` / `@subtext` | 沟通分析 |
 
 ## 全流程协作
 
 ```
-客户无 JD → 00 JD生成
+客户无 JD → JD 生成器
     ↓
 JD 输入
     ↓
-01 需求解码
+需求解码
     ↓
-02 市场地图 / 03 寻才话术（含渠道触达策略）
+市场地图 / 寻才脚本（含渠道触达策略）
     ↓
-面试流程 → 04 面试评估
+面试流程 → 面试评估 → 简历优化
     ↓
-┌── 通过 → 05 Offer谈判
+┌── 通过 → Offer谈判
 │          ↓
-│   ┌── 接受 → 06 入职保温 → 转正或离职 → 07 关系维护
-│   └── 拒签 → 07 关系维护
-└── 不匹配 → 08 转介 → 同客户/跨客户 → 07 / 重新面试
+│   ┌── 接受 → 入职保温 → 转正或离职 → 关系维护
+│   └── 拒签 → 关系维护
+└── 不匹配 → 快速转介 → 同客户/跨客户 → 关系维护 / 重新面试
+
+全流程可调用：
+  话外音分析 ← 沟通记录/JD/反馈
+  数据处理 ← 数据汇总/上报/格式化
 ```
 
 ## 设计原则
